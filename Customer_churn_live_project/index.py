@@ -19,14 +19,19 @@ except Exception as e:
     model = None
     print(f"Model loading error: {e}")
 
+# ALL columns preprocessor expects (including ones dropped later)
 NUM_COLS = ['SeniorCitizen', 'tenure', 'MonthlyCharges', 'TotalCharges',
             'ChargePerTenureMonth', 'ServiceCount', 'IsHighValue']
 
-CAT_COLS = ['Partner', 'Dependents', 'MultipleLines',
+CAT_COLS = ['gender', 'Partner', 'Dependents', 'PhoneService', 'MultipleLines',
             'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection',
-            'TechSupport', 'Contract', 'PaperlessBilling', 'PaymentMethod', 'TenureBucket']
+            'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract',
+            'PaperlessBilling', 'PaymentMethod', 'TenureBucket']
 
 ALL_COLS = NUM_COLS + CAT_COLS
+
+# Columns dropped due to low correlation (not used by model)
+COLS_TO_DROP = ['PhoneService', 'StreamingMovies', 'StreamingTV', 'gender']
 
 
 class PredictRequest(BaseModel):
@@ -37,14 +42,18 @@ class PredictRequest(BaseModel):
     ChargePerTenureMonth: float
     ServiceCount: int
     IsHighValue: int
+    gender: str
     Partner: str
     Dependents: str
+    PhoneService: str
     MultipleLines: str
     InternetService: str
     OnlineSecurity: str
     OnlineBackup: str
     DeviceProtection: str
     TechSupport: str
+    StreamingTV: str
+    StreamingMovies: str
     Contract: str
     PaperlessBilling: str
     PaymentMethod: str
@@ -64,8 +73,12 @@ def predict(request: PredictRequest):
         input_dict = request.dict()
         input_df = pd.DataFrame([input_dict])[ALL_COLS]
 
+        # Preprocess with all columns
         transformed = preprocessor.transform(input_df)
         transformed_df = pd.DataFrame(transformed.astype(np.float64), columns=ALL_COLS)
+
+        # Drop low-correlation columns before passing to model
+        transformed_df = transformed_df.drop(columns=COLS_TO_DROP)
 
         prediction = model.predict(transformed_df)
         probability = model.predict_proba(transformed_df)[0][1]
