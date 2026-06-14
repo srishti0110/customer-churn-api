@@ -31,7 +31,7 @@ def predict(request: PredictRequest):
         return {"error": "Model not loaded"}
     try:
         # Replace these with your actual column names in correct order
-        columns = ["Product","Category", "Region", "Quantity", "Year", "Month", "Day"]
+        columns = ["SeniorCitizen","tenure","MonthlyCharges","TotalCharges","ChargePerTenureMonth","ServiceCount","IsHighValue","Partner","Dependents","MultipleLines","InternetService"	"OnlineSecurity","OnlineBackup","DeviceProtection","TechSupport","Contract","PaperlessBilling","PaymentMethod","TenureBucket"]
         
         input_df = pd.DataFrame([request.data], columns=columns)
         transformed_data = preprocessor.transform(input_df)
