@@ -19,43 +19,36 @@ except Exception as e:
     model = None
     print(f"Model loading error: {e}")
 
-# Numeric columns (in order used during training)
 NUM_COLS = ['SeniorCitizen', 'tenure', 'MonthlyCharges', 'TotalCharges',
             'ChargePerTenureMonth', 'ServiceCount', 'IsHighValue']
 
-# Categorical columns (in order used during training)
-CAT_COLS = ['gender', 'Partner', 'Dependents', 'PhoneService', 'MultipleLines',
+CAT_COLS = ['Partner', 'Dependents', 'MultipleLines',
             'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection',
-            'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract',
-            'PaperlessBilling', 'PaymentMethod', 'TenureBucket']
+            'TechSupport', 'Contract', 'PaperlessBilling', 'PaymentMethod', 'TenureBucket']
 
 ALL_COLS = NUM_COLS + CAT_COLS
 
 
 class PredictRequest(BaseModel):
-    SeniorCitizen: int          # 0 or 1
-    tenure: int                 # e.g. 12
-    MonthlyCharges: float       # e.g. 65.5
-    TotalCharges: float         # e.g. 786.0
-    ChargePerTenureMonth: float # MonthlyCharges / (tenure + 1)
-    ServiceCount: int           # 0-6
-    IsHighValue: int            # 0 or 1
-    gender: str                 # "Male" or "Female"
-    Partner: str                # "Yes" or "No"
-    Dependents: str             # "Yes" or "No"
-    PhoneService: str           # "Yes" or "No"
-    MultipleLines: str          # "Yes", "No", "No phone service"
-    InternetService: str        # "DSL", "Fiber optic", "No"
-    OnlineSecurity: str         # "Yes", "No", "No internet service"
-    OnlineBackup: str           # "Yes", "No", "No internet service"
-    DeviceProtection: str       # "Yes", "No", "No internet service"
-    TechSupport: str            # "Yes", "No", "No internet service"
-    StreamingTV: str            # "Yes", "No", "No internet service"
-    StreamingMovies: str        # "Yes", "No", "No internet service"
-    Contract: str               # "Month-to-month", "One year", "Two year"
-    PaperlessBilling: str       # "Yes" or "No"
-    PaymentMethod: str          # "Electronic check", "Mailed check", "Bank transfer (automatic)", "Credit card (automatic)"
-    TenureBucket: str           # "New", "Growing", "Established", "Loyal"
+    SeniorCitizen: int
+    tenure: int
+    MonthlyCharges: float
+    TotalCharges: float
+    ChargePerTenureMonth: float
+    ServiceCount: int
+    IsHighValue: int
+    Partner: str
+    Dependents: str
+    MultipleLines: str
+    InternetService: str
+    OnlineSecurity: str
+    OnlineBackup: str
+    DeviceProtection: str
+    TechSupport: str
+    Contract: str
+    PaperlessBilling: str
+    PaymentMethod: str
+    TenureBucket: str
 
 
 @app.get("/")
